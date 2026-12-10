@@ -1,27 +1,9 @@
 Causal Inference — determine whether X actually caused Y.
-
-
-
 Advanced A/B Testing — power analysis, sequential testing, CUPED.
-
-
-
 Product Analytics — funnels, cohorts, retention, churn.
-
-
-
 Predictive Analytics — regression, classification, feature engineering.
-
-
-
 Time-Series Forecasting — ARIMA, Prophet, backtesting.
-
-
-
 Customer Analytics — CLV, RFM, segmentation.
-
-
-
 Experimentation & Optimization — uplift modeling, treatment effects.
 
 

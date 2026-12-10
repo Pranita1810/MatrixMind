@@ -1,0 +1,40 @@
+** DESCRIPTIVE ANALYSIS **
+
+- Descriptive analytics is a process of examining the historical data to find out what happened in the data.
+- Key calculations :
+	1. Matrix 
+	2. Measurement of Central Tendency
+.	3. Distribution analysis.
+	4. Historical time series analysis.
+	5. Relational analysis.
+	
+	
+	
+** DIAGNOSTIC ANALYSIS **
+
+- Diagnostic analytics is finding why an event happened in data, finding the actual reason and which data is contrbuting for that reason.
+- Key calculations :
+	1. Find the issue (Low sales, trends, outliers).
+	2. Drill down analysis (if low sales  than which product or what variable contrbuting lowest?)
+	3. Comparison analysis
+	4. Variance analysis.
+	
+
+** PREDICTIVE ANALYSIS **
+
+- Predictive analysis uses historical data, statistical methods & machine learning model to find what might happen in future.
+- Key calculations :
+	1. Linear regression
+	2. Decision tree
+	3. Random forest.
+	4. Evaluation of matrix 
+	
+
+** PRESCRIPTIVE ANALYSIS **
+
+- This analysis tell what action you should take based on data to bring positive impact on business.
+- Key calculations : 
+	1. Complete the objectives.
+	2. Generate prediction
+	3. Evaluate possible actions
+	4. opitimize decision.
