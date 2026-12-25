@@ -1,0 +1,14 @@
+** GIT & GITHUB **
+
+- GitHub is a cloud platform that let user store code, manage files & collabrate with other developers on project.
+
+- STEPS (FOR NEW PROJECT):
+	1. Create a repo on GitHub (Copy HTTP url).
+	2. Initialize local git repo - <git init>
+	3. connect local repo to remote - <git remote add origin "link">
+	4. Create new branch - <git switch -c "name"> OR <git branch "name">
+	5. push new branch to remote - <git push -u origin "name">
+	6. After making changes use command to add files for staging - <git add .>
+	7. Commit all staged files - <git commit -m "comment">
+	8. Download latest changes - <git pull>
+	9. merge branches - <git merge "name">

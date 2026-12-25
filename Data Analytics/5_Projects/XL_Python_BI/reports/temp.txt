@@ -1,0 +1,25 @@
+
+ -- OBJECTIVES OF THIS ANALYSIS & WHAT QUESTIONS WE CAN ANSWER --
+
+- Executive summary : 
+	KPI :
+	1. Total Revenue (with YoY rev small charts & quarter dig down)
+	2. Average order value
+	3. Net profit
+	4. Total profit percentage
+	LOCATION :
+		1. Number of customer 
+		2. Revenue
+		3. Average Order value
+		4. Payment method
+		5. Status
+		6. Shipping method
+	BAR :
+		1. Sales Channel comparision
+		2. marketing channel
+	WATERFALL :
+		1. Country based on revenue
+	LINE :
+		1. Full rev analysis
+	SCATTERED CHART :
+		1. Corelation between dicount and revenue

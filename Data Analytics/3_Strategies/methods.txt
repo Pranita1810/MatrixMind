@@ -38,3 +38,15 @@
 	2. Generate prediction
 	3. Evaluate possible actions
 	4. opitimize decision.
+	
+
+	
+** STATISTICAL METHODS **
+
+- Here we use some adv statistical methods to perform analysis in a particular situation.
+- Key Methods :
+	1. Hypothesis testing
+	2. t-test
+	3. chi-square test
+	4. Anova test
+	5. A/B testing

@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Executive Sales Analysis Report (2022–2025)</title>
+<style>
+  :root {
+    --navy: #1b2340;
+    --navy-soft: #283359;
+    --slate: #475569;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --bg: #f5f7fb;
+    --card: #ffffff;
+    --indigo: #4f46e5;
+    --teal: #0d9488;
+    --amber: #d97706;
+    --rose: #dc2626;
+    --emerald: #059669;
+    --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 6px 18px rgba(15, 23, 42, 0.04);
+    --radius: 12px;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: #0f172a;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Header */
+  .hero {
+    background: linear-gradient(135deg, #1b2340 0%, #263159 65%, #2f3e6e 100%);
+    color: #fff;
+    padding: 36px 24px 28px;
+    border-bottom: 4px solid var(--teal);
+  }
+  .hero-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+  }
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #93c5fd;
+    margin-bottom: 8px;
+  }
+  .hero h1 {
+    margin: 0 0 8px;
+    font-size: clamp(24px, 3vw, 34px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  .hero-sub {
+    margin: 0;
+    font-size: 14px;
+    color: #cbd5e1;
+  }
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .stack-badge {
+    font-size: 12px;
+    color: #e2e8f0;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.18);
+    padding: 7px 12px;
+    border-radius: 999px;
+  }
+  .btn-print {
+    background: #fff;
+    color: var(--navy);
+    border: none;
+    padding: 8px 15px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    transition: transform 0.12s ease, background 0.12s ease;
+  }
+  .btn-print:hover { background: #f1f5f9; transform: translateY(-1px); }
+
+  /* Sticky nav */
+  .nav-bar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255,255,255,0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 10px 24px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+  }
+  .nav-inner a {
+    text-decoration: none;
+    color: var(--slate);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 999px;
+    white-space: nowrap;
+    transition: background 0.15s, color 0.15s;
+  }
+  .nav-inner a:hover { background: #eef2ff; color: var(--indigo); }
+
+  /* Main layout */
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 28px 24px 60px;
+  }
+  section {
+    margin-bottom: 36px;
+    scroll-margin-top: 64px;
+  }
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+  }
+  .section-head h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--navy);
+    letter-spacing: -0.01em;
+  }
+  .section-head span {
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  /* BLUF Banner */
+  .bluf {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--indigo);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+  }
+  .bluf-title {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--indigo);
+    margin-bottom: 8px;
+  }
+  .bluf ul {
+    margin: 0;
+    padding-left: 18px;
+    display: grid;
+    gap: 6px;
+    font-size: 14.5px;
+    color: #1e293b;
+  }
+
+  /* KPI Grid */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .kpi {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .kpi-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+  }
+  .kpi-val {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  .kpi-sub {
+    font-size: 12px;
+    color: var(--slate);
+  }
+  .kpi-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    margin-top: 2px;
+    width: fit-content;
+  }
+  .kpi-badge.up { background: #d1fae5; color: #065f46; }
+  .kpi-badge.warn { background: #fef3c7; color: #92400e; }
+  .kpi-badge.info { background: #e0e7ff; color: #3730a3; }
+
+  /* Cards & Grids */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1.55fr 1fr;
+    gap: 18px;
+  }
+  .grid-2-eq {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 16px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+  }
+  .card h3 {
+    margin: 0 0 4px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .card-sub {
+    margin: 0 0 14px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  /* Diagnostic finding cards */
+  .finding {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--indigo);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .finding.teal { border-top-color: var(--teal); }
+  .finding.amber { border-top-color: var(--amber); }
+  .finding.slate { border-top-color: #64748b; }
+  .finding-stat {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    background: #f1f5f9;
+    padding: 3px 8px;
+    border-radius: 6px;
+    width: fit-content;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .finding h4 {
+    margin: 0;
+    font-size: 14px;
+    color: var(--navy);
+  }
+  .finding p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--slate);
+  }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  th {
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    padding: 9px 10px;
+    border-bottom: 2px solid var(--border);
+    background: #f8fafc;
+    white-space: nowrap;
+  }
+  th.num, td.num { text-align: right; }
+  td {
+    padding: 9px 10px;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: middle;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr.partial-row td { background: #fffbeb; }
+  tr.total-row td { background: #f8fafc; font-weight: 700; border-top: 2px solid var(--border); }
+  .muted { color: var(--muted); }
+  .mini-note { font-size: 11.5px; color: var(--amber); font-weight: 600; }
+
+  /* Pills */
+  .pill {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .pill.pos { background: #d1fae5; color: #065f46; }
+  .pill.neg { background: #fee2e2; color: #991b1b; }
+  .pill.amber { background: #fef3c7; color: #92400e; }
+  .pill.neutral { background: #f1f5f9; color: #475569; }
+  .pill.high { background: #e0e7ff; color: #3730a3; }
+
+  /* Charts */
+  .chart-box { position: relative; width: 100%; }
+  svg.chart { display: block; width: 100%; height: auto; overflow: visible; }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--slate);
+  }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .swatch {
+    width: 11px;
+    height: 11px;
+    border-radius: 3px;
+    display: inline-block;
+  }
+  .swatch.line { height: 3px; border-radius: 2px; }
+  .swatch.dashed {
+    height: 0;
+    border-top: 2.5px dashed #0d9488;
+    border-radius: 0;
+    width: 14px;
+  }
+
+  /* Tooltip */
+  #tooltip {
+    position: fixed;
+    pointer-events: none;
+    background: rgba(15, 23, 42, 0.94);
+    color: #fff;
+    padding: 8px 11px;
+    border-radius: 8px;
+    font-size: 12px;
+    line-height: 1.4;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.22);
+    opacity: 0;
+    transition: opacity 0.1s ease;
+    z-index: 200;
+    max-width: 240px;
+  }
+
+  /* Simulator */
+  .sim-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 20px;
+    align-items: center;
+  }
+  .slider-row { margin-bottom: 14px; }
+  .slider-row label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 5px;
+  }
+  .slider-row .val-tag { color: var(--indigo); font-weight: 700; }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--indigo);
+    cursor: pointer;
+  }
+  .sim-output {
+    background: linear-gradient(135deg, #1b2340 0%, #2a3763 100%);
+    color: #fff;
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .sim-output .out-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #93c5fd; font-weight: 700; }
+  .sim-output .out-big { font-size: 32px; font-weight: 800; margin: 4px 0; }
+  .sim-output .out-delta { font-size: 13.5px; color: #6ee7b7; font-weight: 700; margin-bottom: 14px; }
+  .sim-bars { display: grid; gap: 8px; font-size: 12px; }
+  .sim-bar-track {
+    background: rgba(255,255,255,0.12);
+    border-radius: 999px;
+    height: 9px;
+    overflow: hidden;
+  }
+  .sim-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.2s ease;
+  }
+
+  /* Alert callout */
+  .callout {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-left: 4px solid var(--amber);
+    border-radius: 10px;
+    padding: 12px 15px;
+    font-size: 13px;
+    color: #78350f;
+    margin-top: 14px;
+  }
+  .callout strong { color: #92400e; }
+
+  /* Mini bars for payment/channel */
+  .mini-bar-list { display: grid; gap: 11px; margin-top: 8px; }
+  .mini-bar-item .row-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin-bottom: 4px;
+  }
+  .mini-bar-track {
+    background: #eef2f6;
+    height: 10px;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .mini-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+  }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid var(--border);
+    padding-top: 18px;
+    margin-top: 20px;
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  /* Responsive */
+  @media (max-width: 980px) {
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-2, .grid-2-eq, .sim-grid { grid-template-columns: 1fr; }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    .kpi-grid, .grid-4 { grid-template-columns: 1fr; }
+    .container { padding: 18px 14px 40px; }
+  }
+
+  /* Print styles */
+  @media print {
+    body { background: #fff; font-size: 11pt; }
+    .nav-bar, .btn-print, #tooltip { display: none !important; }
+    .hero { background: #1b2340 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .sim-output { background: #1b2340 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .card, .kpi, .finding, .bluf { box-shadow: none; break-inside: avoid; }
+    section { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow">Executive Business Intelligence Briefing</div>
+      <h1>Retail Sales Analysis Report</h1>
+      <p class="hero-sub">Coverage: January 1, 2022 – January 18, 2025 &bull; 12,575 Transactions &bull; 25 Active Accounts &bull; 8 Product Categories</p>
+    </div>
+    <div class="hero-actions">
+      <span class="stack-badge">Excel &rarr; Python (Polars) &rarr; Power BI</span>
+      <button class="btn-print" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </div>
+</header>
+
+<nav class="nav-bar">
+  <div class="nav-inner">
+    <a href="#summary">Executive Summary</a>
+    <a href="#performance">Performance Trends</a>
+    <a href="#diagnostics">Diagnostic Drivers</a>
+    <a href="#forecast">2025 Forecast</a>
+    <a href="#actions">Growth Plan &amp; Simulator</a>
+    <a href="#audit">Data Quality Audit</a>
+  </div>
+</nav>
+
+<main class="container">
+
+  <!-- EXECUTIVE SUMMARY -->
+  <section id="summary">
+    <div class="bluf">
+      <div class="bluf-title">Bottom Line Up Front</div>
+      <ul>
+        <li><strong>Healthy 2024 rebound inside a flat multi-year baseline:</strong> Full-year revenue grew <strong>+7.7% YoY in 2024 ($553.0K)</strong> after dipping -4.4% in 2023 ($513.7K), yet the 3-year monthly trend is effectively flat (~$44.6K/mo, <em>p</em> = 0.70).</li>
+        <li><strong>Acquisition — not retention or discounting — is the #1 constraint:</strong> 100% of revenue comes from the <strong>exact same 25 accounts</strong> retained across all 3 years (zero new customers added). Meanwhile, blanket discounting (50% of orders) produces <strong>no measurable spend or volume lift</strong> (<em>p</em> = 0.69).</li>
+        <li><strong>Two reporting alerts require immediate attention:</strong> The Power BI dashboard labels transaction count (<strong>12,575</strong>) as “Total Customers” instead of <strong>25</strong>, and Jan 2025 shows a misleading <strong>-46.9% MoM drop</strong> only because the dataset ends on Jan 18 (18-day run-rate pace is <strong>$46.4K</strong>).</li>
+      </ul>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">Total Revenue (3 Yr+)</div>
+        <div class="kpi-val">$1.63M</div>
+        <div class="kpi-sub">Reported Total Spent: $1.55M*</div>
+        <span class="kpi-badge info">$534.6K / yr avg</span>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">2024 Full-Year Sales</div>
+        <div class="kpi-val">$553.0K</div>
+        <div class="kpi-sub">Dec 2024: $50.8K (+10.3% MoM)</div>
+        <span class="kpi-badge up">+7.7% YoY</span>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Avg Order Value</div>
+        <div class="kpi-val">$129.69</div>
+        <div class="kpi-sub">5.54 units &times; $23.37 avg price</div>
+        <span class="kpi-badge info">12,575 orders</span>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Total Units Sold</div>
+        <div class="kpi-val">69,620</div>
+        <div class="kpi-sub">2024 volume: 23,379 units</div>
+        <span class="kpi-badge up">+6.1% YoY</span>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Active Customers</div>
+        <div class="kpi-val">25</div>
+        <div class="kpi-sub">1,110 avg retention days</div>
+        <span class="kpi-badge warn">0 new since 2022</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PERFORMANCE TRENDS -->
+  <section id="performance">
+    <div class="section-head">
+      <h2>1. Business Performance Overview</h2>
+      <span>Full-month comparisons exclude partial January 2025 (18 days)</span>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Monthly Revenue Trend &amp; H1 2025 Forecast</h3>
+        <p class="card-sub">36 complete months (Jan 2022 – Dec 2024), seasonal baseline forecast (Jan–Jun 2025), and partial Jan 2025 run-rate.</p>
+        <div class="chart-box">
+          <svg id="trendChart" class="chart" viewBox="0 0 700 290"></svg>
+        </div>
+        <div class="legend">
+          <span><i class="swatch line" style="background:#1b2340"></i>Actual Monthly Revenue</span>
+          <span><i class="swatch line" style="background:#94a3b8; border-top:2px dotted #94a3b8; height:0;"></i>36-Mo Mean ($44.6K)</span>
+          <span><i class="swatch dashed"></i>H1 2025 Forecast (80% Band)</span>
+          <span><i class="swatch" style="background:#d97706; border-radius:50%; width:9px; height:9px;"></i>Jan 2025 Pace ($46.4K)</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Annual Performance Snapshot</h3>
+        <p class="card-sub">Rebound in 2024 set a new annual high across transactions, units, and AOV.</p>
+        <div class="chart-box" style="margin-bottom:14px;">
+          <svg id="annualChart" class="chart" viewBox="0 0 420 155"></svg>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Year</th>
+                <th class="num">Revenue</th>
+                <th class="num">Orders</th>
+                <th class="num">Units</th>
+                <th class="num">AOV</th>
+                <th class="num">Trend</th>
+              </tr>
+            </thead>
+            <tbody>
+      <tr>
+        <td><strong>2022</strong></td>
+        <td class="num">$537,190</td>
+        <td class="num">4,134</td>
+        <td class="num">23,053</td>
+        <td class="num">$129.94</td>
+        <td class="num"><span class="pill neutral">Baseline</span></td>
+      </tr>
+      <tr>
+        <td><strong>2023</strong></td>
+        <td class="num">$513,663</td>
+        <td class="num">3,987</td>
+        <td class="num">22,037</td>
+        <td class="num">$128.83</td>
+        <td class="num"><span class="pill neg">-4.4% YoY</span></td>
+      </tr>
+      <tr>
+        <td><strong>2024</strong></td>
+        <td class="num">$553,045</td>
+        <td class="num">4,241</td>
+        <td class="num">23,379</td>
+        <td class="num">$130.40</td>
+        <td class="num"><span class="pill pos">+7.7% YoY</span></td>
+      </tr>
+      <tr class="partial-row">
+        <td><strong>2025</strong></td>
+        <td class="num">$26,946</td>
+        <td class="num">213</td>
+        <td class="num">1,151</td>
+        <td class="num">$126.51</td>
+        <td class="num"><span class="pill neutral">Partial (18d)</span></td>
+      </tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <strong>Executive Alert on Power BI MoM Card:</strong> Jan 2025 currently shows <strong>$26,946</strong> vs Dec 2024's <strong>$50,753</strong> (<strong>-46.9% MoM</strong>) solely because data cuts off on <strong>Jan 18</strong>. Daily run-rate is <strong>$1,497/day</strong>, pacing for <strong>$46,407</strong> over 31 days — down <strong>-10.6%</strong> vs the historical January average ($51,915), making late-January pace worth monitoring without triggering false panic.
+    </div>
+  </section>
+
+  <!-- DIAGNOSTIC ANALYSIS -->
+  <section id="diagnostics">
+    <div class="section-head">
+      <h2>2. Diagnostic Analysis — What Drives Revenue &amp; Why?</h2>
+      <span>Statistical hypothesis tests run across all 12,575 cleaned transactions</span>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Revenue by Category &amp; Channel Split</h3>
+        <p class="card-sub">Category is the only statistically significant revenue driver (<em>p</em> &lt; 0.001). Note the strong Online skew in tech categories.</p>
+        <div class="chart-box">
+          <svg id="categoryChart" class="chart" viewBox="0 0 650 310"></svg>
+        </div>
+        <div class="legend">
+          <span><i class="swatch" style="background:#1b2340"></i>Online ($828.7K &bull; 50.8%)</span>
+          <span><i class="swatch" style="background:#0d9488"></i>In-store ($802.2K &bull; 49.2%)</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Channel, Payment &amp; Discount Mix</h3>
+        <p class="card-sub">Overall channel and payment differences are small and statistically insignificant.</p>
+
+        <div style="margin-bottom:18px;">
+          <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;color:var(--muted);letter-spacing:0.05em;">Sales Channel (ANOVA p = 0.37)</div>
+          <div class="mini-bar-list">
+            <div class="mini-bar-item">
+              <div class="row-top"><span><strong>Online</strong> (AOV $130.42)</span><span>$828.7K &bull; <strong>50.8%</strong></span></div>
+              <div class="mini-bar-track"><div class="mini-bar-fill" style="width:50.8%;background:#1b2340"></div></div>
+            </div>
+            <div class="mini-bar-item">
+              <div class="row-top"><span><strong>In-store</strong> (AOV $128.95)</span><span>$802.2K &bull; <strong>49.2%</strong></span></div>
+              <div class="mini-bar-track"><div class="mini-bar-fill" style="width:49.2%;background:#0d9488"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-bottom:18px;">
+          <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;color:var(--muted);letter-spacing:0.05em;">Payment Method (ANOVA p = 0.48)</div>
+          <div class="mini-bar-list">
+            <div class="mini-bar-item">
+              <div class="row-top"><span><strong>Cash</strong> (AOV $131.07)</span><span>$564.9K &bull; <strong>34.6%</strong></span></div>
+              <div class="mini-bar-track"><div class="mini-bar-fill" style="width:34.6%;background:#4f46e5"></div></div>
+            </div>
+            <div class="mini-bar-item">
+              <div class="row-top"><span><strong>Digital Wallet</strong> (AOV $128.93)</span><span>$534.3K &bull; <strong>32.8%</strong></span></div>
+              <div class="mini-bar-track"><div class="mini-bar-fill" style="width:32.8%;background:#0ea5e9"></div></div>
+            </div>
+            <div class="mini-bar-item">
+              <div class="row-top"><span><strong>Credit Card</strong> (AOV $129.01)</span><span>$531.6K &bull; <strong>32.6%</strong></span></div>
+              <div class="mini-bar-track"><div class="mini-bar-fill" style="width:32.6%;background:#64748b"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;color:var(--muted);letter-spacing:0.05em;">Discount Impact (Welch t = -0.40, p = 0.69)</div>
+          <div class="mini-bar-list">
+            <div class="mini-bar-item">
+              <div class="row-top"><span><strong>No Discount</strong> (6,299 orders)</span><span><strong>$129.97</strong> avg</span></div>
+              <div class="mini-bar-track"><div class="mini-bar-fill" style="width:100%;background:#059669"></div></div>
+            </div>
+            <div class="mini-bar-item">
+              <div class="row-top"><span><strong>Discount Applied</strong> (6,275 orders)</span><span><strong>$129.40</strong> avg</span></div>
+              <div class="mini-bar-track"><div class="mini-bar-fill" style="width:99.5%;background:#d97706"></div></div>
+            </div>
+          </div>
+          <p style="font-size:11.5px;color:var(--muted);margin:8px 0 0;">Raw non-null rows confirm the same flat result ($130.49 vs $129.95).</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 Key Statistical Findings -->
+    <div class="grid-4">
+      <div class="finding">
+        <div class="finding-stat">ANOVA F = 5.14 &bull; p &lt; 0.001</div>
+        <h4>Price Drives Category Gap</h4>
+        <p><strong>Milk Products</strong> sells <em>more</em> units than <strong>Butchers</strong> (8,732 vs 8,605) yet earns <strong>$26.5K less</strong> due to lower avg price ($21.53 vs $25.03).</p>
+      </div>
+      <div class="finding amber">
+        <div class="finding-stat">Pearson r = -0.004 &bull; p = 0.69</div>
+        <h4>Blanket Discounts Stall</h4>
+        <p>Half of all orders receive discounts, yet average spend and quantity (5.51 vs 5.56) are unchanged. Shift to targeted bundle incentives.</p>
+      </div>
+      <div class="finding teal">
+        <div class="finding-stat">Spearman &rho; = 0.011 &bull; p = 0.23</div>
+        <h4>Price-Inelastic Demand</h4>
+        <p>Customers purchase ~5.5 units regardless of price ($5–$41), creating upside for premium tiering and high-ticket SKU promotion.</p>
+      </div>
+      <div class="finding slate">
+        <div class="finding-stat">Weekend $1,473 vs $1,460/day</div>
+        <h4>Flat Daily Cadence</h4>
+        <p>Weekends and weekdays match overall. <strong>Friday</strong> peaks at <strong>$1,537/day</strong>; <strong>Monday</strong> is softest at <strong>$1,407/day</strong> (-8.5%).</p>
+      </div>
+    </div>
+
+    <!-- Seasonality & Customer Concentration -->
+    <div class="grid-2-eq" style="margin-top:18px;">
+      <div class="card">
+        <h3>Monthly Seasonality Index (2022–2024 Avg)</h3>
+        <p class="card-sub">20% peak-to-trough swing: January peaks at <strong>$51.9K</strong> (1.17&times;); October dips to <strong>$41.8K</strong> (0.94&times;).</p>
+        <div class="chart-box">
+          <svg id="seasonChart" class="chart" viewBox="0 0 540 215"></svg>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Customer Base Concentration (All 25 Accounts)</h3>
+        <p class="card-sub">Every account stayed active <strong>1,095–1,113 days</strong> ($60.8K–$71.3K each). Zero churn — and <strong>zero new accounts</strong> added.</p>
+        <div class="chart-box">
+          <svg id="custChart" class="chart" viewBox="0 0 540 215"></svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Compact Category Scorecard -->
+    <div class="card" style="margin-top:18px;">
+      <h3>Category Scorecard</h3>
+      <p class="card-sub">Full performance breakdown ranked by total revenue (2022–Jan 2025). Highlighted channel gaps exceed 5%.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th class="num">Total Revenue</th>
+              <th class="num">Units Sold</th>
+              <th class="num">Avg Unit Price</th>
+              <th class="num">AOV</th>
+              <th class="num">Channel Advantage</th>
+            </tr>
+          </thead>
+          <tbody>
+      <tr>
+        <td><strong>Butchers</strong></td>
+        <td class="num">$216,780</td>
+        <td class="num">8,605</td>
+        <td class="num">$25.03</td>
+        <td class="num">$138.25</td>
+        <td class="num"><span class="pill neutral">Online +$3,713 (+3.5%)</span></td>
+      </tr>
+      <tr>
+        <td><strong>Electric household essentials</strong></td>
+        <td class="num">$212,665</td>
+        <td class="num">8,724</td>
+        <td class="num">$24.34</td>
+        <td class="num">$133.67</td>
+        <td class="num"><span class="pill pos">Online +$8,858 (+8.7%)</span></td>
+      </tr>
+      <tr>
+        <td><strong>Beverages</strong></td>
+        <td class="num">$206,000</td>
+        <td class="num">8,751</td>
+        <td class="num">$23.32</td>
+        <td class="num">$131.46</td>
+        <td class="num"><span class="pill neutral">Online +$1,413 (+1.4%)</span></td>
+      </tr>
+      <tr>
+        <td><strong>Food</strong></td>
+        <td class="num">$205,048</td>
+        <td class="num">8,835</td>
+        <td class="num">$23.11</td>
+        <td class="num">$129.12</td>
+        <td class="num"><span class="pill neutral">Online +$2,075 (+2.0%)</span></td>
+      </tr>
+      <tr>
+        <td><strong>Furniture</strong></td>
+        <td class="num">$204,684</td>
+        <td class="num">8,827</td>
+        <td class="num">$23.36</td>
+        <td class="num">$128.65</td>
+        <td class="num"><span class="pill amber">In-store +$5,285 (5.0%)</span></td>
+      </tr>
+      <tr>
+        <td><strong>Computers and electric accessories</strong></td>
+        <td class="num">$201,639</td>
+        <td class="num">8,720</td>
+        <td class="num">$23.17</td>
+        <td class="num">$129.42</td>
+        <td class="num"><span class="pill pos">Online +$17,549 (+19.1%)</span></td>
+      </tr>
+      <tr>
+        <td><strong>Patisserie</strong></td>
+        <td class="num">$193,742</td>
+        <td class="num">8,425</td>
+        <td class="num">$23.08</td>
+        <td class="num">$126.79</td>
+        <td class="num"><span class="pill neutral">In-store +$2,198 (2.2%)</span></td>
+      </tr>
+      <tr>
+        <td><strong>Milk Products</strong></td>
+        <td class="num">$190,286</td>
+        <td class="num">8,732</td>
+        <td class="num">$21.53</td>
+        <td class="num">$120.13</td>
+        <td class="num"><span class="pill neutral">Online +$371 (+0.4%)</span></td>
+      </tr></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- PREDICTIVE FORECAST -->
+  <section id="forecast">
+    <div class="section-head">
+      <h2>3. Predictive Analysis — H1 2025 Revenue Forecast</h2>
+      <span>OLS linear trend (+$23/mo, R&sup2; = 0.004, p = 0.70) &times; 3-year seasonal index</span>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>6-Month Seasonally Adjusted Forecast (Jan–Jun 2025)</h3>
+        <p class="card-sub">Assumes current 25-account base and existing pricing with no new growth initiatives.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Month</th>
+                <th class="num">Trend Base</th>
+                <th class="num">Seasonal Index</th>
+                <th class="num">Forecast</th>
+                <th class="num">80% Confidence Range</th>
+              </tr>
+            </thead>
+            <tbody>
+              
+      <tr>
+        <td><strong>2025-01</strong> <span class="mini-note">(18-day pace: $46,407)</span></td>
+        <td class="num">$44,980</td>
+        <td class="num"><span class="pill pos">1.17× (+16.5%)</span></td>
+        <td class="num"><strong>$52,413</strong></td>
+        <td class="num muted">$47,604 – $57,222</td>
+      </tr>
+      <tr>
+        <td><strong>2025-02</strong></td>
+        <td class="num">$45,003</td>
+        <td class="num"><span class="pill neg">0.95× (-5.2%)</span></td>
+        <td class="num"><strong>$42,662</strong></td>
+        <td class="num muted">$37,853 – $47,472</td>
+      </tr>
+      <tr>
+        <td><strong>2025-03</strong></td>
+        <td class="num">$45,026</td>
+        <td class="num"><span class="pill neg">0.97× (-3.1%)</span></td>
+        <td class="num"><strong>$43,635</strong></td>
+        <td class="num muted">$38,826 – $48,444</td>
+      </tr>
+      <tr>
+        <td><strong>2025-04</strong></td>
+        <td class="num">$45,049</td>
+        <td class="num"><span class="pill neg">0.99× (-1.4%)</span></td>
+        <td class="num"><strong>$44,406</strong></td>
+        <td class="num muted">$39,597 – $49,215</td>
+      </tr>
+      <tr>
+        <td><strong>2025-05</strong></td>
+        <td class="num">$45,073</td>
+        <td class="num"><span class="pill neg">0.98× (-1.9%)</span></td>
+        <td class="num"><strong>$44,210</strong></td>
+        <td class="num muted">$39,401 – $49,019</td>
+      </tr>
+      <tr>
+        <td><strong>2025-06</strong></td>
+        <td class="num">$45,096</td>
+        <td class="num"><span class="pill pos">1.02× (+1.6%)</span></td>
+        <td class="num"><strong>$45,818</strong></td>
+        <td class="num muted">$41,009 – $50,627</td>
+      </tr>
+              <tr class="total-row">
+                <td>H1 2025 Total</td>
+                <td class="num">$270,228</td>
+                <td class="num">—</td>
+                <td class="num">$273,145</td>
+                <td class="num muted">$244,290 – $301,999</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Key Forecast Takeaways</h3>
+        <p class="card-sub">Translating statistical trend into operational planning.</p>
+        <ul style="margin:0;padding-left:18px;display:grid;gap:10px;font-size:13.5px;color:#334155;">
+          <li><strong>Baseline FY 2025 Outlook: ~$541K.</strong> Without new customer acquisition or pricing changes, organic growth is projected to stay within &plusmn;3% of 2024's $553K.</li>
+          <li><strong>Inventory &amp; Staffing Peak (Jan, Jul, Dec):</strong> Build buffer stock ahead of January (<strong>1.17&times;</strong> seasonal demand) and mid-year July (<strong>1.04&times;</strong>).</li>
+          <li><strong>Cash-Flow &amp; Promo Windows (Feb, Oct):</strong> Plan demand-generation campaigns for February (<strong>0.95&times;</strong>) and October (<strong>0.94&times;</strong>) to flatten troughs.</li>
+          <li><strong>Early Watch Item:</strong> With 18 days recorded, Jan 2025 is pacing at <strong>$46.4K</strong> vs the <strong>$52.4K</strong> seasonal forecast — roughly <strong>-$6K</strong> short if pace holds.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRESCRIPTIVE GROWTH PLAN & SIMULATOR -->
+  <section id="actions">
+    <div class="section-head">
+      <h2>4. Prescriptive Growth Plan &amp; Revenue Simulator</h2>
+      <span>Interactive annual upside calculator anchored to FY 2025 baseline (~$541K)</span>
+    </div>
+
+    <div class="card" style="margin-bottom:18px;">
+      <div class="sim-grid">
+        <div>
+          <h3 style="margin-bottom:4px;">Interactive What-If Revenue Simulator (Annual)</h3>
+          <p class="card-sub">Test growth levers against the ~$541K FY 2025 baseline (assumes ~$21.4K/yr per new account).</p>
+
+          <div class="slider-row">
+            <label for="sCust"><span>New Active Accounts Acquired</span><span class="val-tag" id="vCust">+4 accounts</span></label>
+            <input type="range" id="sCust" min="0" max="10" step="1" value="4">
+          </div>
+          <div class="slider-row">
+            <label for="sAov"><span>AOV / Price Lift (bundling &amp; tiering)</span><span class="val-tag" id="vAov">+4.0%</span></label>
+            <input type="range" id="sAov" min="0" max="10" step="0.5" value="4">
+          </div>
+          <div class="slider-row">
+            <label for="sTrough"><span>Trough &amp; Channel Recovery (Feb/Oct + In-store Tech)</span><span class="val-tag" id="vTrough">+3.0%</span></label>
+            <input type="range" id="sTrough" min="0" max="10" step="0.5" value="3">
+          </div>
+        </div>
+
+        <div class="sim-output">
+          <div class="out-label">Simulated FY 2025 Revenue</div>
+          <div class="out-big" id="simTotal">$663,340</div>
+          <div class="out-delta" id="simDelta">+$123,140 vs baseline (+22.8%)</div>
+          <div class="sim-bars">
+            <div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:3px;"><span>Baseline ($541K)</span><span id="pBase">81%</span></div>
+              <div class="sim-bar-track"><div class="sim-bar-fill" id="bBase" style="width:81%;background:#93c5fd"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:3px;"><span>New Accounts</span><span id="pCust">+$85.5K</span></div>
+              <div class="sim-bar-track"><div class="sim-bar-fill" id="bCust" style="width:13%;background:#34d399"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:3px;"><span>Pricing / AOV + Troughs</span><span id="pLift">+$37.6K</span></div>
+              <div class="sim-bar-track"><div class="sim-bar-fill" id="bLift" style="width:6%;background:#fbbf24"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Prioritized 90-Day Executive Action Plan</h3>
+      <p class="card-sub">Ranked by expected annual revenue impact and execution speed.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:60px;">Priority</th>
+              <th>Initiative</th>
+              <th>Why It Matters</th>
+              <th class="num">Est. Annual Impact</th>
+              <th>Effort</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="pill high">P1</span></td>
+              <td><strong>Launch Account Acquisition Program</strong></td>
+              <td>Zero new customers added since 2022. Target 3–5 lookalike accounts matching existing $21.4K/yr profile.</td>
+              <td class="num"><strong>+$64K – $107K</strong></td>
+              <td><span class="pill amber">Medium</span></td>
+            </tr>
+            <tr>
+              <td><span class="pill high">P2</span></td>
+              <td><strong>Replace Blanket Discounts with Bundles</strong></td>
+              <td>50% discount rate yields no AOV/volume lift (<em>p</em> = 0.69). Require minimum basket thresholds (+$150) or pair low-price items with $35–$41 SKUs.</td>
+              <td class="num"><strong>+$25K – $40K</strong></td>
+              <td><span class="pill pos">Low</span></td>
+            </tr>
+            <tr>
+              <td><span class="pill high">P3</span></td>
+              <td><strong>Close In-Store Tech &amp; Category Gaps</strong></td>
+              <td><em>Computers &amp; accessories</em> trails Online by -$17.5K (-19%) in stores. Add guided displays, QR cross-sell, and premium Milk/Patisserie packs.</td>
+              <td class="num"><strong>+$12K – $20K</strong></td>
+              <td><span class="pill pos">Low</span></td>
+            </tr>
+            <tr>
+              <td><span class="pill neutral">P4</span></td>
+              <td><strong>Target Feb, Oct &amp; Monday Troughs</strong></td>
+              <td>Recovering half the gap in Feb ($42.2K), Oct ($41.8K), and Mondays ($1,407/day) stabilizes cash flow and staffing utilization.</td>
+              <td class="num"><strong>+$10K – $18K</strong></td>
+              <td><span class="pill pos">Low</span></td>
+            </tr>
+            <tr>
+              <td><span class="pill neutral">P5</span></td>
+              <td><strong>Fix ETL Pipeline &amp; BI KPI Definitions</strong></td>
+              <td>Ensure executives make decisions on accurate customer counts (25 vs 12,575), true top SKUs, and full-month MoM trends.</td>
+              <td class="num"><strong>Decision Integrity</strong></td>
+              <td><span class="pill pos">Low</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- DATA QUALITY AUDIT -->
+  <section id="audit">
+    <div class="section-head">
+      <h2>5. Data Quality &amp; Reporting Audit</h2>
+      <span>Findings from reviewing <code>extractor.py</code>, <code>transformer.py</code>, raw Excel, and <code>Sales Analysis.pbix</code></span>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Issues Identified &amp; Recommended Fixes</h3>
+        <div class="table-wrap" style="margin-top:10px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Issue</th>
+                <th>Impact</th>
+                <th>Fix</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Power BI “Total Customers”</strong></td>
+                <td>Displays <strong>12,575</strong> (row count) instead of <strong>25</strong> unique customers.</td>
+                <td>Switch aggregation to <code>DistinctCount</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>MoM Card Partial Month</strong></td>
+                <td>Compares Jan 1–18 ($26.9K) vs full Dec ($50.8K), showing <strong>-46.9%</strong>.</td>
+                <td>Use complete months or daily run-rate comparison.</td>
+              </tr>
+              <tr>
+                <td><strong>609 Missing Unit Prices</strong></td>
+                <td>Global-mean fill creates $78.8K mismatch vs reported <code>Total Spent</code>.</td>
+                <td>Compute algebraically: <code>Total Spent / Quantity</code> (<strong>100% recoverable</strong>).</td>
+              </tr>
+              <tr>
+                <td><strong>1,213 Missing Item IDs</strong></td>
+                <td>Filled with first item per category, inflating 1 item/category up to 254 tx.</td>
+                <td>Label as “Unspecified SKU” or match by Category + Price.</td>
+              </tr>
+              <tr>
+                <td><strong>4,199 Missing Discounts</strong></td>
+                <td>33.4% missing; <code>forward_fill()</code> copies flag from unrelated adjacent rows.</td>
+                <td>Keep as <code>Unknown</code> rather than fabricating values.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>True Top 5 SKUs (Excluding Imputed Item Nulls)</h3>
+        <p class="card-sub">Once artificial first-item fills are removed, premium <strong>$39.50–$41.00</strong> SKUs clearly lead revenue (avg non-null SKU: 56.8 orders).</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>SKU</th>
+                <th>Category</th>
+                <th class="num">Orders</th>
+                <th class="num">Total Spent</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Item_25_FUR</strong></td><td>Furniture</td><td class="num">113</td><td class="num"><strong>$25,256</strong></td></tr>
+              <tr><td><strong>Item_25_EHE</strong></td><td>Electric Household</td><td class="num">98</td><td class="num"><strong>$23,083</strong></td></tr>
+              <tr><td><strong>Item_25_BUT</strong></td><td>Butchers</td><td class="num">97</td><td class="num"><strong>$21,894</strong></td></tr>
+              <tr><td><strong>Item_24_FUR</strong></td><td>Furniture</td><td class="num">105</td><td class="num"><strong>$21,172</strong></td></tr>
+              <tr><td><strong>Item_25_FOOD</strong></td><td>Food</td><td class="num">89</td><td class="num"><strong>$20,541</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:12px;color:var(--muted);margin:12px 0 0;">*Note on data characteristics: Uniform spend across the 25 customers, constant ~5.5 units/order, and zero price elasticity suggest benchmark/synthetic retail data patterns — validate findings against live POS margin and inventory cost data before major pricing moves.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Sources: <code>Report.docx</code> &bull; <code>Sales Analysis.pbix</code> &bull; <code>retail_store_sales.xlsx</code> &bull; <code>reail_store_analysis.xlsx</code> &bull; <code>engines/transformer.py</code></span>
+    <span>Prepared for Executive Review &bull; December 22, 2026</span>
+  </footer>
+</main>
+
+<div id="tooltip"></div>
+
+<script>
+const DATA = {"monthly": [{"ym": "2022-01", "rev": 55658.21, "tx": 390, "units": 2279.8, "aov": 142.71, "days": 31, "mom": null}, {"ym": "2022-02", "rev": 45556.85, "tx": 331, "units": 1916.7, "aov": 137.63, "days": 28, "mom": -18.15}, {"ym": "2022-03", "rev": 42935.99, "tx": 353, "units": 1885.5, "aov": 121.63, "days": 31, "mom": -5.75}, {"ym": "2022-04", "rev": 42355.56, "tx": 346, "units": 1873.4, "aov": 122.41, "days": 30, "mom": -1.35}, {"ym": "2022-05", "rev": 41904.19, "tx": 330, "units": 1809.0, "aov": 126.98, "days": 31, "mom": -1.07}, {"ym": "2022-06", "rev": 44449.71, "tx": 338, "units": 1912.1, "aov": 131.51, "days": 30, "mom": 6.07}, {"ym": "2022-07", "rev": 47261.5, "tx": 371, "units": 2034.8, "aov": 127.39, "days": 31, "mom": 6.33}, {"ym": "2022-08", "rev": 43230.16, "tx": 347, "units": 1938.6, "aov": 124.58, "days": 31, "mom": -8.53}, {"ym": "2022-09", "rev": 47614.13, "tx": 348, "units": 1942.9, "aov": 136.82, "days": 30, "mom": 10.14}, {"ym": "2022-10", "rev": 40128.13, "tx": 317, "units": 1784.5, "aov": 126.59, "days": 31, "mom": -15.72}, {"ym": "2022-11", "rev": 45253.47, "tx": 354, "units": 1914.9, "aov": 127.83, "days": 30, "mom": 12.77}, {"ym": "2022-12", "rev": 40842.2, "tx": 309, "units": 1760.8, "aov": 132.18, "days": 31, "mom": -9.75}, {"ym": "2023-01", "rev": 48966.7, "tx": 373, "units": 2160.9, "aov": 131.28, "days": 31, "mom": 19.89}, {"ym": "2023-02", "rev": 41216.79, "tx": 314, "units": 1751.0, "aov": 131.26, "days": 28, "mom": -15.83}, {"ym": "2023-03", "rev": 41081.08, "tx": 311, "units": 1777.3, "aov": 132.09, "days": 31, "mom": -0.33}, {"ym": "2023-04", "rev": 41043.99, "tx": 323, "units": 1718.0, "aov": 127.07, "days": 30, "mom": -0.09}, {"ym": "2023-05", "rev": 42053.3, "tx": 334, "units": 1837.6, "aov": 125.91, "days": 31, "mom": 2.46}, {"ym": "2023-06", "rev": 44060.57, "tx": 349, "units": 1935.0, "aov": 126.25, "days": 30, "mom": 4.77}, {"ym": "2023-07", "rev": 48172.05, "tx": 375, "units": 2045.2, "aov": 128.46, "days": 31, "mom": 9.33}, {"ym": "2023-08", "rev": 39756.45, "tx": 317, "units": 1702.4, "aov": 125.41, "days": 31, "mom": -17.47}, {"ym": "2023-09", "rev": 42930.89, "tx": 333, "units": 1830.5, "aov": 128.92, "days": 30, "mom": 7.98}, {"ym": "2023-10", "rev": 40318.44, "tx": 308, "units": 1724.0, "aov": 130.9, "days": 31, "mom": -6.09}, {"ym": "2023-11", "rev": 38876.25, "tx": 302, "units": 1665.4, "aov": 128.73, "days": 30, "mom": -3.58}, {"ym": "2023-12", "rev": 45186.08, "tx": 348, "units": 1889.7, "aov": 129.85, "days": 31, "mom": 16.23}, {"ym": "2024-01", "rev": 51119.08, "tx": 385, "units": 2128.8, "aov": 132.78, "days": 31, "mom": 13.13}, {"ym": "2024-02", "rev": 39932.44, "tx": 320, "units": 1718.6, "aov": 124.79, "days": 29, "mom": -21.88}, {"ym": "2024-03", "rev": 45511.91, "tx": 355, "units": 1942.2, "aov": 128.2, "days": 31, "mom": 13.97}, {"ym": "2024-04", "rev": 48350.25, "tx": 327, "units": 1955.6, "aov": 147.86, "days": 30, "mom": 6.24}, {"ym": "2024-05", "rev": 47142.33, "tx": 369, "units": 2006.9, "aov": 127.76, "days": 31, "mom": -2.5}, {"ym": "2024-06", "rev": 47288.27, "tx": 351, "units": 1969.1, "aov": 134.72, "days": 30, "mom": 0.31}, {"ym": "2024-07", "rev": 43141.3, "tx": 343, "units": 1904.8, "aov": 125.78, "days": 31, "mom": -8.77}, {"ym": "2024-08", "rev": 45490.41, "tx": 375, "units": 1970.3, "aov": 121.31, "days": 31, "mom": 5.45}, {"ym": "2024-09", "rev": 43381.82, "tx": 340, "units": 1805.4, "aov": 127.59, "days": 30, "mom": -4.64}, {"ym": "2024-10", "rev": 44922.22, "tx": 353, "units": 1898.0, "aov": 127.26, "days": 31, "mom": 3.55}, {"ym": "2024-11", "rev": 46011.93, "tx": 347, "units": 1880.0, "aov": 132.6, "days": 30, "mom": 2.43}, {"ym": "2024-12", "rev": 50753.19, "tx": 376, "units": 2199.2, "aov": 134.98, "days": 31, "mom": 10.3}, {"ym": "2025-01", "rev": 26946.17, "tx": 213, "units": 1150.9, "aov": 126.51, "days": 18, "mom": -46.91}], "forecasts": [{"ym": "2025-01", "trend_est": 44980.16, "seasonal_factor": 1.1652, "forecast_rev": 52412.74, "low_80": 47603.71, "high_80": 57221.76}, {"ym": "2025-02", "trend_est": 45003.26, "seasonal_factor": 0.948, "forecast_rev": 42662.47, "low_80": 37853.45, "high_80": 47471.5}, {"ym": "2025-03", "trend_est": 45026.37, "seasonal_factor": 0.9691, "forecast_rev": 43635.35, "low_80": 38826.32, "high_80": 48444.37}, {"ym": "2025-04", "trend_est": 45049.47, "seasonal_factor": 0.9857, "forecast_rev": 44406.26, "low_80": 39597.24, "high_80": 49215.29}, {"ym": "2025-05", "trend_est": 45072.58, "seasonal_factor": 0.9809, "forecast_rev": 44209.85, "low_80": 39400.82, "high_80": 49018.88}, {"ym": "2025-06", "trend_est": 45095.68, "seasonal_factor": 1.016, "forecast_rev": 45817.84, "low_80": 41008.82, "high_80": 50626.87}], "categories": [{"name": "Butchers", "rev": 216779.67, "spent": 208118.0, "tx": 1568, "units": 8604.6, "avgPrice": 25.03, "aov": 138.25, "discRate": 50.8, "online": 110246.11, "instore": 106533.56, "onlineTx": 784, "instoreTx": 784}, {"name": "Electric household essentials", "rev": 212664.89, "spent": 203813.5, "tx": 1591, "units": 8724.2, "avgPrice": 24.34, "aov": 133.67, "discRate": 50.0, "online": 110761.63, "instore": 101903.25, "onlineTx": 819, "instoreTx": 772}, {"name": "Beverages", "rev": 206000.22, "spent": 197047.5, "tx": 1567, "units": 8751.1, "avgPrice": 23.32, "aov": 131.46, "discRate": 50.6, "online": 103706.44, "instore": 102293.78, "onlineTx": 787, "instoreTx": 780}, {"name": "Food", "rev": 205048.44, "spent": 194812.0, "tx": 1588, "units": 8835.4, "avgPrice": 23.11, "aov": 129.12, "discRate": 47.9, "online": 103561.63, "instore": 101486.81, "onlineTx": 794, "instoreTx": 794}, {"name": "Furniture", "rev": 204683.8, "spent": 195310.0, "tx": 1591, "units": 8827.4, "avgPrice": 23.36, "aov": 128.65, "discRate": 52.0, "online": 99699.47, "instore": 104984.33, "onlineTx": 783, "instoreTx": 808}, {"name": "Computers and electric accessories", "rev": 201638.95, "spent": 190692.5, "tx": 1558, "units": 8720.4, "avgPrice": 23.17, "aov": 129.42, "discRate": 48.7, "online": 109593.82, "instore": 92045.14, "onlineTx": 833, "instoreTx": 725}, {"name": "Patisserie", "rev": 193741.59, "spent": 182165.5, "tx": 1528, "units": 8424.7, "avgPrice": 23.08, "aov": 126.79, "discRate": 50.0, "online": 95771.67, "instore": 97969.92, "onlineTx": 761, "instoreTx": 767}, {"name": "Milk Products", "rev": 190286.46, "spent": 180112.0, "tx": 1584, "units": 8732.1, "avgPrice": 21.53, "aov": 120.13, "discRate": 49.2, "online": 95328.52, "instore": 94957.94, "onlineTx": 793, "instoreTx": 791}], "seasonality": [{"m": 1, "avgRev": 51914.66, "avgTx": 382.7, "index": 1.165}, {"m": 2, "avgRev": 42235.36, "avgTx": 321.7, "index": 0.948}, {"m": 3, "avgRev": 43176.33, "avgTx": 339.7, "index": 0.969}, {"m": 4, "avgRev": 43916.6, "avgTx": 332.0, "index": 0.986}, {"m": 5, "avgRev": 43699.94, "avgTx": 344.3, "index": 0.981}, {"m": 6, "avgRev": 45266.18, "avgTx": 346.0, "index": 1.016}, {"m": 7, "avgRev": 46191.62, "avgTx": 363.0, "index": 1.037}, {"m": 8, "avgRev": 42825.67, "avgTx": 346.3, "index": 0.961}, {"m": 9, "avgRev": 44642.28, "avgTx": 340.3, "index": 1.002}, {"m": 10, "avgRev": 41789.59, "avgTx": 326.0, "index": 0.938}, {"m": 11, "avgRev": 43380.55, "avgTx": 334.3, "index": 0.974}, {"m": 12, "avgRev": 45593.82, "avgTx": 344.3, "index": 1.023}], "weekdays": [{"day": "Mon", "revPerDay": 1406.92, "tx": 1778}, {"day": "Tue", "revPerDay": 1449.46, "tx": 1788}, {"day": "Wed", "revPerDay": 1454.91, "tx": 1813}, {"day": "Thu", "revPerDay": 1453.07, "tx": 1790}, {"day": "Fri", "revPerDay": 1536.96, "tx": 1808}, {"day": "Sat", "revPerDay": 1469.5, "tx": 1787}, {"day": "Sun", "revPerDay": 1476.81, "tx": 1811}], "customers": [{"id": "CUST_24", "rev": 71261.87, "tx": 543, "retDays": 1113}, {"id": "CUST_08", "rev": 70095.6, "tx": 533, "retDays": 1110}, {"id": "CUST_05", "rev": 69917.0, "tx": 544, "retDays": 1107}, {"id": "CUST_13", "rev": 68943.65, "tx": 534, "retDays": 1110}, {"id": "CUST_23", "rev": 67818.85, "tx": 513, "retDays": 1109}, {"id": "CUST_16", "rev": 67808.38, "tx": 515, "retDays": 1111}, {"id": "CUST_22", "rev": 65973.37, "tx": 501, "retDays": 1110}, {"id": "CUST_10", "rev": 65949.54, "tx": 501, "retDays": 1112}, {"id": "CUST_15", "rev": 65822.1, "tx": 519, "retDays": 1112}, {"id": "CUST_21", "rev": 65248.69, "tx": 498, "retDays": 1106}, {"id": "CUST_02", "rev": 65127.43, "tx": 488, "retDays": 1095}, {"id": "CUST_07", "rev": 64843.59, "tx": 491, "retDays": 1110}, {"id": "CUST_09", "rev": 64489.81, "tx": 519, "retDays": 1110}, {"id": "CUST_20", "rev": 64411.5, "tx": 507, "retDays": 1109}, {"id": "CUST_11", "rev": 64310.24, "tx": 503, "retDays": 1113}, {"id": "CUST_19", "rev": 64182.59, "tx": 487, "retDays": 1112}, {"id": "CUST_04", "rev": 64164.66, "tx": 474, "retDays": 1112}, {"id": "CUST_12", "rev": 63719.22, "tx": 498, "retDays": 1113}, {"id": "CUST_18", "rev": 63473.56, "tx": 507, "retDays": 1111}, {"id": "CUST_03", "rev": 63206.03, "tx": 465, "retDays": 1104}, {"id": "CUST_14", "rev": 63147.97, "tx": 484, "retDays": 1106}, {"id": "CUST_17", "rev": 62828.88, "tx": 487, "retDays": 1107}, {"id": "CUST_01", "rev": 62178.81, "tx": 507, "retDays": 1113}, {"id": "CUST_06", "rev": 61150.02, "tx": 481, "retDays": 1111}, {"id": "CUST_25", "rev": 60770.64, "tx": 476, "retDays": 1111}], "years": [{"year": "2022", "rev": 537190.1, "tx": 4134, "units": 23053.1, "aov": 129.94, "days": 365}, {"year": "2023", "rev": 513662.6, "tx": 3987, "units": 22037.0, "aov": 128.83, "days": 365}, {"year": "2024", "rev": 553045.14, "tx": 4241, "units": 23379.0, "aov": 130.4, "days": 366}, {"year": "2025", "rev": 26946.17, "tx": 213, "units": 1150.9, "aov": 126.51, "days": 18}], "payments": [{"name": "Cash", "rev": 564906.57, "tx": 4310, "aov": 131.07, "share": 34.6}, {"name": "Digital Wallet", "rev": 534290.92, "tx": 4144, "aov": 128.93, "share": 32.8}, {"name": "Credit Card", "rev": 531646.53, "tx": 4121, "aov": 129.01, "share": 32.6}], "locations": [{"name": "Online", "rev": 828669.29, "tx": 6354, "aov": 130.42, "share": 50.8}, {"name": "In-store", "rev": 802174.73, "tx": 6221, "aov": 128.95, "share": 49.2}], "avgAnnualRev": 534632.61, "h1ForecastTotal": 273144.51, "jan25Pace": 46407.29, "janHistAvg": 51914.66, "meanMonthlyRev": 44552.72, "baseline2025": 541267.0};
+
+const fmtUSD = (v) => "$" + Math.round(v).toLocaleString("en-US");
+const fmtK = (v) => "$" + (v / 1000).toFixed(1) + "K";
+const tip = document.getElementById("tooltip");
+
+function showTip(e, html) {
+  tip.innerHTML = html;
+  tip.style.opacity = "1";
+  const pad = 14;
+  let x = e.clientX + pad;
+  let y = e.clientY + pad;
+  if (x + 230 > window.innerWidth) x = e.clientX - 230;
+  if (y + 90 > window.innerHeight) y = e.clientY - 85;
+  tip.style.left = x + "px";
+  tip.style.top = y + "px";
+}
+function hideTip() { tip.style.opacity = "0"; }
+
+function svgEl(tag, attrs = {}) {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  return el;
+}
+
+/* 1. Monthly Trend + H1 2025 Forecast Chart */
+(function drawTrend() {
+  const svg = document.getElementById("trendChart");
+  const W = 700, H = 290, m = { t: 18, r: 18, b: 36, l: 52 };
+  const iw = W - m.l - m.r, ih = H - m.t - m.b;
+
+  const actualFull = DATA.monthly.slice(0, -1); // 36 full months
+  const partialJan = DATA.monthly[DATA.monthly.length - 1];
+  const fc = DATA.forecasts;
+  const totalPts = actualFull.length + fc.length; // 42
+
+  const minY = 34000, maxY = 60000;
+  const xPos = (i) => m.l + (i / (totalPts - 1)) * iw;
+  const yPos = (v) => m.t + ((maxY - v) / (maxY - minY)) * ih;
+
+  // Grid lines
+  for (let v = 35000; v <= 60000; v += 5000) {
+    const y = yPos(v);
+    svg.appendChild(svgEl("line", { x1: m.l, x2: W - m.r, y1: y, y2: y, stroke: "#e2e8f0", "stroke-width": 1 }));
+    const lbl = svgEl("text", { x: m.l - 8, y: y + 4, "text-anchor": "end", "font-size": 10.5, fill: "#64748b" });
+    lbl.textContent = "$" + (v / 1000) + "K";
+    svg.appendChild(lbl);
+  }
+
+  // Forecast background divider
+  const splitX = xPos(actualFull.length - 0.5);
+  svg.appendChild(svgEl("rect", { x: splitX, y: m.t, width: (W - m.r) - splitX, height: ih, fill: "#f0fdfa", opacity: 0.7 }));
+  const fLbl = svgEl("text", { x: splitX + 6, y: m.t + 12, "font-size": 9.5, "font-weight": 700, fill: "#0f766e" });
+  fLbl.textContent = "FORECAST";
+  svg.appendChild(fLbl);
+
+  // 36-mo Mean line
+  const meanY = yPos(DATA.meanMonthlyRev);
+  svg.appendChild(svgEl("line", { x1: m.l, x2: W - m.r, y1: meanY, y2: meanY, stroke: "#94a3b8", "stroke-width": 1.4, "stroke-dasharray": "3 4" }));
+
+  // 80% Confidence band polygon
+  let bandPts = [];
+  fc.forEach((p, idx) => bandPts.push(`${xPos(actualFull.length + idx)},${yPos(p.high_80)}`));
+  for (let idx = fc.length - 1; idx >= 0; idx--) {
+    bandPts.push(`${xPos(actualFull.length + idx)},${yPos(fc[idx].low_80)}`);
+  }
+  svg.appendChild(svgEl("polygon", { points: bandPts.join(" "), fill: "#0d9488", opacity: 0.16 }));
+
+  // Actual area
+  let areaD = `M ${xPos(0)} ${yPos(minY)} `;
+  actualFull.forEach((p, i) => areaD += `L ${xPos(i)} ${yPos(p.rev)} `);
+  areaD += `L ${xPos(actualFull.length - 1)} ${yPos(minY)} Z`;
+  svg.appendChild(svgEl("path", { d: areaD, fill: "#1b2340", opacity: 0.06 }));
+
+  // Actual line
+  let lineD = actualFull.map((p, i) => `${i === 0 ? "M" : "L"} ${xPos(i)} ${yPos(p.rev)}`).join(" ");
+  svg.appendChild(svgEl("path", { d: lineD, fill: "none", stroke: "#1b2340", "stroke-width": 2.2, "stroke-linejoin": "round" }));
+
+  // Forecast line (connect from Dec 2024)
+  let fcD = `M ${xPos(actualFull.length - 1)} ${yPos(actualFull[actualFull.length - 1].rev)} `;
+  fcD += fc.map((p, idx) => `L ${xPos(actualFull.length + idx)} ${yPos(p.forecast_rev)}`).join(" ");
+  svg.appendChild(svgEl("path", { d: fcD, fill: "none", stroke: "#0d9488", "stroke-width": 2.2, "stroke-dasharray": "5 4" }));
+
+  // Interactive dots: actual
+  actualFull.forEach((p, i) => {
+    const dot = svgEl("circle", { cx: xPos(i), cy: yPos(p.rev), r: 3.5, fill: "#1b2340", stroke: "#fff", "stroke-width": 1.2, style: "cursor:pointer" });
+    dot.addEventListener("mousemove", (e) => {
+      const mom = p.mom === null ? "—" : `${p.mom >= 0 ? "+" : ""}${p.mom}% MoM`;
+      showTip(e, `<strong>${p.ym}</strong><br>Revenue: <b>${fmtUSD(p.rev)}</b><br>Orders: ${p.tx} &bull; AOV: $${p.aov.toFixed(2)}<br>${mom}`);
+      dot.setAttribute("r", 5.5);
+    });
+    dot.addEventListener("mouseleave", () => { hideTip(); dot.setAttribute("r", 3.5); });
+    svg.appendChild(dot);
+  });
+
+  // Interactive dots: forecast
+  fc.forEach((p, idx) => {
+    const cx = xPos(actualFull.length + idx), cy = yPos(p.forecast_rev);
+    const dot = svgEl("circle", { cx, cy, r: 3.6, fill: "#0d9488", stroke: "#fff", "stroke-width": 1.2, style: "cursor:pointer" });
+    dot.addEventListener("mousemove", (e) => {
+      showTip(e, `<strong>${p.ym} (Forecast)</strong><br>Estimate: <b>${fmtUSD(p.forecast_rev)}</b><br>80% Range: ${fmtUSD(p.low_80)} – ${fmtUSD(p.high_80)}<br>Seasonal Index: ${p.seasonal_factor.toFixed(2)}&times;`);
+      dot.setAttribute("r", 5.5);
+    });
+    dot.addEventListener("mouseleave", () => { hideTip(); dot.setAttribute("r", 3.6); });
+    svg.appendChild(dot);
+  });
+
+  // Jan 2025 pace marker
+  const jpX = xPos(actualFull.length), jpY = yPos(DATA.jan25Pace);
+  const jpDot = svgEl("circle", { cx: jpX, cy: jpY, r: 4.8, fill: "#d97706", stroke: "#fff", "stroke-width": 1.5, style: "cursor:pointer" });
+  jpDot.addEventListener("mousemove", (e) => {
+    showTip(e, `<strong>2025-01 (18-Day Run-Rate)</strong><br>Actual to Jan 18: ${fmtUSD(partialJan.rev)}<br>31-Day Pace: <b>${fmtUSD(DATA.jan25Pace)}</b>`);
+  });
+  jpDot.addEventListener("mouseleave", hideTip);
+  svg.appendChild(jpDot);
+
+  // X ticks
+  const tickIndices = [0, 6, 12, 18, 24, 30, 36, 41];
+  const labels = ["Jan '22", "Jul '22", "Jan '23", "Jul '23", "Jan '24", "Jul '24", "Jan '25", "Jun '25"];
+  tickIndices.forEach((ti, k) => {
+    const t = svgEl("text", { x: xPos(ti), y: H - 12, "text-anchor": "middle", "font-size": 10.5, fill: "#64748b" });
+    t.textContent = labels[k];
+    svg.appendChild(t);
+  });
+})();
+
+/* 2. Annual Revenue Bar Chart */
+(function drawAnnual() {
+  const svg = document.getElementById("annualChart");
+  const W = 420, H = 155, m = { t: 18, r: 12, b: 28, l: 12 };
+  const items = [
+    { lbl: "2022", val: DATA.years[0].rev, col: "#334155", note: "Full year" },
+    { lbl: "2023", val: DATA.years[1].rev, col: "#64748b", note: "-4.4% YoY" },
+    { lbl: "2024", val: DATA.years[2].rev, col: "#1b2340", note: "+7.7% YoY" },
+    { lbl: "2025 Est.*", val: DATA.baseline2025, col: "#0d9488", note: "Baseline forecast" },
+  ];
+  const maxV = 620000;
+  const bw = 64, gap = (W - m.l - m.r - bw * items.length) / (items.length + 1);
+  items.forEach((it, i) => {
+    const x = m.l + gap + i * (bw + gap);
+    const bh = (it.val / maxV) * (H - m.t - m.b);
+    const y = H - m.b - bh;
+    const rect = svgEl("rect", { x, y, width: bw, height: bh, rx: 6, fill: it.col, style: "cursor:pointer" });
+    rect.addEventListener("mousemove", (e) => showTip(e, `<strong>${it.lbl}</strong><br>${fmtUSD(it.val)}<br>${it.note}`));
+    rect.addEventListener("mouseleave", hideTip);
+    svg.appendChild(rect);
+
+    const vt = svgEl("text", { x: x + bw / 2, y: y - 5, "text-anchor": "middle", "font-size": 11, "font-weight": 700, fill: "#0f172a" });
+    vt.textContent = fmtK(it.val);
+    svg.appendChild(vt);
+
+    const lt = svgEl("text", { x: x + bw / 2, y: H - 9, "text-anchor": "middle", "font-size": 11, fill: "#475569", "font-weight": 600 });
+    lt.textContent = it.lbl;
+    svg.appendChild(lt);
+  });
+})();
+
+/* 3. Category Horizontal Stacked Bar Chart (Online vs In-store) */
+(function drawCategories() {
+  const svg = document.getElementById("categoryChart");
+  const W = 650, H = 310, m = { t: 10, r: 62, b: 18, l: 210 };
+  const iw = W - m.l - m.r;
+  const maxR = Math.max(...DATA.categories.map(c => c.rev)) * 1.04;
+  const rowH = (H - m.t - m.b) / DATA.categories.length;
+
+  DATA.categories.forEach((c, i) => {
+    const y = m.t + i * rowH + 5;
+    const bh = rowH - 12;
+    const wOn = (c.online / maxR) * iw;
+    const wIn = (c.instore / maxR) * iw;
+
+    const lbl = svgEl("text", { x: m.l - 10, y: y + bh / 2 + 4, "text-anchor": "end", "font-size": 11.5, fill: "#1e293b", "font-weight": 600 });
+    lbl.textContent = c.name.length > 29 ? c.name.slice(0, 27) + "…" : c.name;
+    svg.appendChild(lbl);
+
+    const r1 = svgEl("rect", { x: m.l, y, width: wOn, height: bh, fill: "#1b2340", rx: 3, style: "cursor:pointer" });
+    const r2 = svgEl("rect", { x: m.l + wOn + 1.5, y, width: wIn, height: bh, fill: "#0d9488", rx: 3, style: "cursor:pointer" });
+    const tipFn = (e) => showTip(e, `<strong>${c.name}</strong><br>Total: <b>${fmtUSD(c.rev)}</b><br>Online: ${fmtUSD(c.online)} (${c.onlineTx} tx)<br>In-store: ${fmtUSD(c.instore)} (${c.instoreTx} tx)<br>AOV: $${c.aov.toFixed(2)} &bull; Avg Price: $${c.avgPrice.toFixed(2)}`);
+    r1.addEventListener("mousemove", tipFn); r1.addEventListener("mouseleave", hideTip);
+    r2.addEventListener("mousemove", tipFn); r2.addEventListener("mouseleave", hideTip);
+    svg.appendChild(r1); svg.appendChild(r2);
+
+    const val = svgEl("text", { x: m.l + wOn + wIn + 8, y: y + bh / 2 + 4, "font-size": 11, "font-weight": 700, fill: "#0f172a" });
+    val.textContent = fmtK(c.rev);
+    svg.appendChild(val);
+  });
+})();
+
+/* 4. Monthly Seasonality Chart */
+(function drawSeasonality() {
+  const svg = document.getElementById("seasonChart");
+  const W = 540, H = 215, m = { t: 20, r: 14, b: 28, l: 46 };
+  const iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const minV = 36000, maxV = 55000;
+  const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const bw = iw / 12 - 7;
+  const yPos = (v) => m.t + ((maxV - v) / (maxV - minV)) * ih;
+
+  // Baseline average
+  const avgY = yPos(DATA.meanMonthlyRev);
+  svg.appendChild(svgEl("line", { x1: m.l, x2: W - m.r, y1: avgY, y2: avgY, stroke: "#94a3b8", "stroke-dasharray": "4 3", "stroke-width": 1.3 }));
+  const avgT = svgEl("text", { x: m.l - 5, y: avgY + 3, "text-anchor": "end", "font-size": 9.5, fill: "#64748b" });
+  avgT.textContent = "Avg";
+  svg.appendChild(avgT);
+
+  DATA.seasonality.forEach((s, i) => {
+    const x = m.l + i * (iw / 12) + 3.5;
+    const y = yPos(s.avgRev);
+    const bh = (H - m.b) - y;
+    const isPeak = s.m === 1 || s.m === 7 || s.m === 12;
+    const isLow = s.m === 2 || s.m === 10;
+    const col = isPeak ? "#0d9488" : (isLow ? "#d97706" : "#334155");
+    const rect = svgEl("rect", { x, y, width: bw, height: bh, rx: 4, fill: col, style: "cursor:pointer" });
+    rect.addEventListener("mousemove", (e) => showTip(e, `<strong>${months[i]} (3-Yr Avg)</strong><br>Avg Revenue: <b>${fmtUSD(s.avgRev)}</b><br>Index: <b>${s.index.toFixed(2)}&times;</b><br>Avg Orders: ${s.avgTx}`));
+    rect.addEventListener("mouseleave", hideTip);
+    svg.appendChild(rect);
+
+    const lbl = svgEl("text", { x: x + bw / 2, y: H - 10, "text-anchor": "middle", "font-size": 10.5, fill: "#475569" });
+    lbl.textContent = months[i];
+    svg.appendChild(lbl);
+
+    if (s.m === 1 || s.m === 10 || s.m === 2) {
+      const topT = svgEl("text", { x: x + bw / 2, y: y - 5, "text-anchor": "middle", "font-size": 9.5, "font-weight": 700, fill: col });
+      topT.textContent = fmtK(s.avgRev);
+      svg.appendChild(topT);
+    }
+  });
+})();
+
+/* 5. Customer Concentration Bar Chart (25 Accounts) */
+(function drawCustomers() {
+  const svg = document.getElementById("custChart");
+  const W = 540, H = 215, m = { t: 20, r: 14, b: 30, l: 48 };
+  const iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const maxV = 76000;
+  const avgC = DATA.customers.reduce((a, b) => a + b.rev, 0) / DATA.customers.length;
+  const bw = iw / DATA.customers.length - 3;
+  const yPos = (v) => m.t + ((maxV - v) / maxV) * ih;
+
+  [0, 35000, 70000].forEach(v => {
+    const y = yPos(v);
+    svg.appendChild(svgEl("line", { x1: m.l, x2: W - m.r, y1: y, y2: y, stroke: "#e2e8f0" }));
+    const t = svgEl("text", { x: m.l - 6, y: y + 3, "text-anchor": "end", "font-size": 9.5, fill: "#64748b" });
+    t.textContent = "$" + (v / 1000) + "K";
+    svg.appendChild(t);
+  });
+
+  DATA.customers.forEach((c, i) => {
+    const x = m.l + i * (iw / DATA.customers.length) + 1.5;
+    const y = yPos(c.rev);
+    const bh = (H - m.b) - y;
+    const col = i < 5 ? "#1b2340" : (i >= 20 ? "#94a3b8" : "#4f46e5");
+    const rect = svgEl("rect", { x, y, width: bw, height: bh, rx: 2, fill: col, style: "cursor:pointer" });
+    rect.addEventListener("mousemove", (e) => showTip(e, `<strong>${c.id}</strong> (#${i + 1})<br>3-Yr Revenue: <b>${fmtUSD(c.rev)}</b><br>Orders: ${c.tx}<br>Retention: ${c.retDays} days`));
+    rect.addEventListener("mouseleave", hideTip);
+    svg.appendChild(rect);
+  });
+
+  const avgY = yPos(avgC);
+  svg.appendChild(svgEl("line", { x1: m.l, x2: W - m.r, y1: avgY, y2: avgY, stroke: "#0d9488", "stroke-width": 1.6, "stroke-dasharray": "4 3" }));
+  const lbl = svgEl("text", { x: W - m.r, y: avgY - 5, "text-anchor": "end", "font-size": 10, "font-weight": 700, fill: "#0f766e" });
+  lbl.textContent = "Avg $65.2K / account";
+  svg.appendChild(lbl);
+
+  const xl = svgEl("text", { x: m.l + iw / 2, y: H - 8, "text-anchor": "middle", "font-size": 10.5, fill: "#64748b" });
+  xl.textContent = "Top Account (CUST_24: $71.3K)  ←  25 Total Accounts  →  Lowest (CUST_25: $60.8K)";
+  svg.appendChild(xl);
+})();
+
+/* 6. Interactive Revenue Uplift Simulator */
+(function initSim() {
+  const baseline = DATA.baseline2025; // $540,200
+  const revPerAcctPerYr = DATA.avgAnnualRev / 25; // exact ~$21,385/yr
+  const sCust = document.getElementById("sCust");
+  const sAov = document.getElementById("sAov");
+  const sTrough = document.getElementById("sTrough");
+
+  function update() {
+    const nCust = parseInt(sCust.value, 10);
+    const pAov = parseFloat(sAov.value);
+    const pTrough = parseFloat(sTrough.value);
+
+    document.getElementById("vCust").textContent = `+${nCust} account${nCust === 1 ? "" : "s"}`;
+    document.getElementById("vAov").textContent = `+${pAov.toFixed(1)}%`;
+    document.getElementById("vTrough").textContent = `+${pTrough.toFixed(1)}%`;
+
+    const addCust = nCust * revPerAcctPerYr;
+    const addLift = baseline * ((pAov + pTrough) / 100);
+    const total = baseline + addCust + addLift;
+    const delta = total - baseline;
+    const pct = (delta / baseline) * 100;
+
+    document.getElementById("simTotal").textContent = fmtUSD(total);
+    document.getElementById("simDelta").textContent = `+${fmtUSD(delta)} vs baseline (+${pct.toFixed(1)}%)`;
+
+    const bShare = (baseline / total) * 100;
+    const cShare = (addCust / total) * 100;
+    const lShare = (addLift / total) * 100;
+    document.getElementById("pBase").textContent = bShare.toFixed(0) + "%";
+    document.getElementById("pCust").textContent = "+" + fmtK(addCust);
+    document.getElementById("pLift").textContent = "+" + fmtK(addLift);
+    document.getElementById("bBase").style.width = bShare.toFixed(1) + "%";
+    document.getElementById("bCust").style.width = cShare.toFixed(1) + "%";
+    document.getElementById("bLift").style.width = lShare.toFixed(1) + "%";
+  }
+
+  [sCust, sAov, sTrough].forEach(el => el.addEventListener("input", update));
+  update();
+})();
+</script>
+</body>
+</html>
